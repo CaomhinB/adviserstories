@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adviser Stories</title>
+
+<meta name="description" content="Short, film-style AI videos that turn mortgage and financial rules into stories clients remember. Made for UK financial advisers and mortgage brokers by a qualified financial adviser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: paper white ground, burgundy "wax seal" bands, highlighter yellow used only where something is marked as important. Newsreader for headings, Plex Sans for reading. Left-aligned, editorial. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d10);--ink:light-dark(#1d1a1b,#f3ecee);--soft:light-dark(#5d5558,#b9aeb2);--seal:light-dark(#5e1a24,#3a0f16);--on-seal:#f8eef0;--band:light-dark(#f1eff0,#22161a);--rule:light-dark(#ddd7d9,#3a2b30);--hi:#f4e04d;--link:light-dark(#5e1a24,#e5a3ad);--mk:light-dark(#f4e04d,transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:24px;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}a{color:var(--link)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;background:var(--seal);color:var(--on-seal);border:2px solid var(--seal)}
+.btn.alt{background:transparent;color:var(--ink);border-color:currentColor}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
+.mark{font-family:Newsreader,Georgia,serif;font-size:25px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+header .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:820px){nav{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Adviser Stories</a>
+    <nav aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04}
+.lede{font-size:19px;color:var(--soft)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 22px}
+.byline{font-size:15px;color:var(--soft);margin:0}
+.scene{margin:0}.stage{position:relative;padding-bottom:clamp(40px,8vw,64px)}
+.doc{background:#fff;color:#2a2526;border:1px solid #ddd7d9;border-radius:3px;padding:26px 28px 34px;width:82%;box-shadow:0 18px 40px -24px rgba(60,20,28,.45);font-size:13px;line-height:1.5}
+.doc b{display:block;font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600;margin-bottom:14px}
+.doc i{display:block;height:7px;border-radius:2px;background:#e6e1e3;margin:9px 0}
+.doc mark{display:block;background:var(--hi);color:#1d1a1b;padding:4px 6px;margin:12px -6px;font-weight:500}
+.film{position:absolute;right:0;bottom:0;width:78%;aspect-ratio:2.39/1;background:#000;border-radius:3px;overflow:hidden;box-shadow:0 26px 50px -22px rgba(0,0,0,.6);display:grid;place-items:end center}
+.film::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#7a3a2c 0%,#3b1a14 45%,#0d0605 100%)}
+.film::after{content:"";position:absolute;left:58%;bottom:0;width:20%;height:78%;background:linear-gradient(#1a0c09,#000);border-radius:40% 40% 0 0;opacity:.9}
+.film span{position:relative;z-index:1;color:#fff;font-size:clamp(13px,1.4vw,16px);background:rgba(0,0,0,.55);padding:3px 10px;margin-bottom:6%;border-radius:2px}
+.scene figcaption{margin-top:14px;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.scene{margin-top:8px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your clients won’t read the small print. They will watch a story about it.</h1>
+      <p class="lede">Short, film-style videos that turn mortgage and financial rules into scenes people remember. Made with AI for UK advisers and brokers. No filming, no studio, and you never have to be on camera.</p>
+      <div class="cta">
+        <a class="btn" href="#examples">See examples</a>
+        <a class="btn alt" href="#contact">Book a 15-minute call</a>
+      </div>
+      <p class="byline">Made by a qualified financial adviser, in Brighton.</p>
+    </div>
+    <figure class="scene" aria-label="A key facts document whose highlighted line becomes a film scene">
+      <div class="stage">
+      <div class="doc" aria-hidden="true">
+        <b>Key facts about your mortgage</b>
+        <i style="width:92%"></i><i style="width:86%"></i><i style="width:95%"></i>
+        <mark>Your mortgage may be portable to a new property, subject to lender criteria.</mark>
+        <i style="width:90%"></i><i style="width:70%"></i><i style="width:88%"></i><i style="width:60%"></i>
+      </div>
+      <div class="film"><span>“So I can take my rate with me?”</span></div>
+      </div>
+      <figcaption>One line of small print, told as a 59-second film.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.problem{background:var(--seal);color:var(--on-seal);padding:clamp(56px,8vw,104px) 0}
+.problem .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+.problem ul{list-style:none;margin:0;padding:0}
+.problem li{border-top:1px solid rgba(248,238,240,.25);padding:20px 0;font-size:18px}
+.problem li:last-child{border-bottom:1px solid rgba(248,238,240,.25)}
+.problem li strong{display:block;font-family:Newsreader,Georgia,serif;font-size:23px;font-weight:500;margin-bottom:4px}
+@media(max-width:860px){.problem .wrap{grid-template-columns:1fr}}
+</style>
+<section class="problem">
+  <div class="wrap">
+    <h2>Good advice gets lost in the scroll.</h2>
+    <ul>
+      <li><strong>Charts get skipped. Stories get watched.</strong>A bullet-point post about lending criteria is gone in a second. A 45-second scene with a problem and a happy ending holds people to the end.</li>
+      <li><strong>You don’t want to film yourself.</strong>You don’t have to. Every story uses AI actors and settings, so there’s no camera, crew or studio day.</li>
+      <li><strong>It has to stay clear, fair and not misleading.</strong>Scripts are written with financial promotion rules in mind from the first draft, and nothing is made until your firm approves it.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.examples{padding:clamp(56px,8vw,104px) 0}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:36px}
+.vid{margin:0}
+.play{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:3px;overflow:hidden;cursor:pointer;background:#2b0d12;color:#fff;font:inherit;text-align:left}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play .t{position:absolute;left:14px;right:60px;bottom:12px;font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.play .p{position:absolute;right:14px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--hi)}
+.play .p::after{content:"";position:absolute;left:15px;top:12px;border-left:13px solid #1d1a1b;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid dl{margin:14px 0 0;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.vid dt{color:var(--soft)}.vid dd{margin:0}
+.vid .yt{display:inline-block;margin-top:10px;font-size:15px}
+.credit{margin-top:28px;font-size:15px;color:var(--soft)}
+@media(max-width:900px){.reel{grid-template-columns:1fr;max-width:560px}}
+</style>
+<section class="examples" id="examples">
+  <div class="wrap">
+    <h2>Stories made for a UK mortgage broker</h2>
+    <p>Each one takes a rule clients find confusing and turns it into a short scene. Tap a video to play it.</p>
+    <div class="reel" id="reel"></div>
+    <p class="credit">Made for First Choice Mortgage &amp; Protection.</p>
+  </div>
+</section>
+
+<style>
+.how{background:var(--band);padding:clamp(56px,8vw,104px) 0}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--seal);padding-top:18px}
+.steps li::before{content:counter(s);display:block;font-family:Newsreader,Georgia,serif;font-size:52px;line-height:1;color:var(--seal);margin-bottom:10px}
+:root[data-theme=dark] .steps li::before{color:#e5a3ad}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li::before{color:#e5a3ad}}
+.steps p{color:var(--soft);margin:0}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Pick a topic</h3><p>Tell me the question your clients ask most. Or I’ll suggest a few from what’s changing in the market.</p></li>
+      <li><h3>Approve the script</h3><p>I write a short story script, with your risk warnings built in. You or your compliance team sign it off before anything is made.</p></li>
+      <li><h3>Post your video</h3><p>You get the finished film within days, sized for LinkedIn, your website and client emails.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.pricing{padding:clamp(56px,8vw,104px) 0}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border:1px solid var(--rule);border-radius:4px;max-width:920px}
+.plan{padding:clamp(24px,3vw,36px)}
+.plan+.plan{border-left:1px solid var(--rule)}
+.plan .price{font-family:Newsreader,Georgia,serif;font-size:44px;line-height:1;margin:6px 0 16px}
+.plan .price small{font-family:"IBM Plex Sans",sans-serif;font-size:16px;color:var(--soft)}
+.plan ul{margin:0 0 22px;padding-left:20px}.plan li{margin:4px 0}
+.plan.main{background:var(--band)}
+.plan.main .price b{font-weight:inherit;background:linear-gradient(transparent 58%,var(--mk) 58%);padding:0 4px}
+@media(max-width:760px){.plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--rule)}}
+</style>
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <h2>Simple pricing</h2>
+    <p>No retainers to start. Try one story and see how your clients respond.</p>
+    <div class="plans">
+      <div class="plan main">
+        <h3>One story</h3>
+        <div class="price"><small>from </small><b>£199</b></div>
+        <ul><li>30 to 60 seconds</li><li>Script written for you, approved by you</li><li>One round of changes</li><li>Your logo and risk warnings</li></ul>
+        <a class="btn" href="#contact">Start with one story</a>
+      </div>
+      <div class="plan">
+        <h3>Monthly series</h3>
+        <div class="price">Ask for a quote</div>
+        <ul><li>A new story every week</li><li>Planned around your clients’ questions</li><li>Cut-downs for LinkedIn, Instagram and email</li><li>Same characters, so clients get to know them</li></ul>
+        <a class="btn alt" href="#contact">Talk about a series</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--seal);color:var(--on-seal);padding:clamp(56px,8vw,104px) 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about a{color:var(--hi)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>I’ve sat on your side of the desk.</h2>
+    <div>
+      <p>I’m Kevin Boyd, a qualified financial adviser who now makes AI films. I know what a suitability report is, why every word gets checked, and how hard it is to make a remortgage sound interesting.</p>
+      <p>Before this I was a software developer, so I use the newest AI video tools, and I use them carefully. You get a film that looks like a big brand made it, at a price that makes sense for a small firm.</p>
+      <p>Adviser Stories is part of <a href="https://www.studioboyd.ai/">Studio Boyd AI</a>, based in Brighton. You can also find me on <a href="https://www.linkedin.com/in/kevin-h-boyd/">LinkedIn</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{padding:clamp(56px,8vw,104px) 0}
+.faq details{border-top:1px solid var(--rule);max-width:820px}
+.faq details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px;font-family:"IBM Plex Sans",sans-serif;font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--soft);padding-bottom:12px}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Questions advisers ask</h2>
+    <details><summary>Who is responsible for compliance?</summary><p>Your firm is, as with any marketing you publish. I write every script with financial promotion rules in mind and add your required risk warnings, and nothing is made until you or your compliance team approve it. I make marketing videos. I don’t give financial advice.</p></details>
+    <details><summary>Do I have to appear in the videos?</summary><p>No. Stories use AI actors and settings. If you’d like a presenter who looks and sounds like you, that’s possible too, made only with your permission.</p></details>
+    <details><summary>Can the videos use my branding?</summary><p>Yes. Your logo, colours and contact details go in, along with any wording your network or compliance team needs.</p></details>
+    <details><summary>How long does a video take?</summary><p>Most are ready within a few days of you approving the script.</p></details>
+    <details><summary>Where can I use them?</summary><p>Anywhere you market your firm: LinkedIn, your website, client newsletters, YouTube and Instagram. You own the finished files.</p></details>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--band);padding:clamp(56px,8vw,104px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.contact .email{font-family:Newsreader,Georgia,serif;font-size:clamp(22px,2.6vw,30px);word-break:break-word}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s make your first story.</h2>
+      <p>Tell me your firm’s name and the question clients ask you most. I’ll reply within one working day with a story idea, free.</p>
+    </div>
+    <div>
+      <p><a class="btn" href="mailto:kevin.h.boyd@gmail.com?subject=Adviser%20Stories%20enquiry">Email me</a></p>
+      <p class="email">kevin.h.boyd@gmail.com</p>
+      <p>Or message me on <a href="https://www.linkedin.com/in/kevin-h-boyd/">LinkedIn</a>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:32px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
+footer p{max-width:none;margin:0 0 6px}
+</style>
+<footer>
+  <div class="wrap">
+    <p>Adviser Stories is a trading name of Studio Boyd AI Ltd. We make marketing videos. We do not give financial advice.</p>
+    <p>© 2026 Studio Boyd AI Ltd</p>
+  </div>
+</footer>
+
+<script>
+{
+  const vids = [
+    {id:'WnnAESYe8Xg', title:'The “secret” to moving house when rates are high', rule:'Porting a mortgage to a new home', told:'A 70mm action-film adventure', len:'0:59'},
+    {id:'X0wXETeBHMk', title:'Can I get a self-employed mortgage after just 1 year?', rule:'One year of accounts can be enough', told:'A business owner’s eureka moment', len:'0:44'},
+    {id:'F8akNt1BWAU', title:'Why your bank’s “best” remortgage deal isn’t always the best', rule:'Comparing lenders before you remortgage', told:'A short drama with AI actors', len:'0:48'}
+  ];
+  const reel = document.getElementById('reel');
+  reel.innerHTML = vids.map(v => `
+    <figure class="vid">
+      <button class="play" type="button" data-id="${v.id}" aria-label="Play: ${v.title}">
+        <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <span class="t">${v.title}</span><span class="p"></span>
+      </button>
+      <dl><dt>The rule</dt><dd>${v.rule}</dd><dt>Told as</dt><dd>${v.told}</dd><dt>Length</dt><dd>${v.len}</dd></dl>
+      <a class="yt" href="https://www.youtube.com/watch?v=${v.id}">Watch on YouTube</a>
+    </figure>`).join('');
+  reel.addEventListener('click', e => {
+    const b = e.target.closest('.play');
+    if (!b || b.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    b.replaceChildren(f);
+  });
+}
+</script>
+</body>
+</html>
