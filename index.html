@@ -90,6 +90,7 @@
     "priceSpecification": {
      "@type": "PriceSpecification",
      "minPrice": 199,
+     "validThrough": "2027-01-31",
      "priceCurrency": "GBP"
     }
    }
@@ -389,6 +390,8 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .versus .ours .bar{width:13.3%;background:var(--coral)}.versus .ours .n{color:var(--coral)}
 .versus figcaption{font-size:15px;color:var(--soft)}
 @media(max-width:480px){.versus .row{grid-template-columns:1fr}}
+.ladder .rung .later{color:#dbe6f2;margin:0 0 10px}.later strong{color:#fff;white-space:nowrap}
+.ladder .rung .launch{background:var(--mark);color:var(--ink);font-weight:600;border-radius:8px;padding:5px 12px;margin:0 0 14px}
 .series{margin:24px 0 0;max-width:760px}
 @media(max-width:900px){.ladder{grid-template-columns:1fr}}
 </style>
@@ -404,7 +407,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
     <ol class="ladder">
       <li class="rung"><h3>A story idea</h3><div class="price">Free</div><p>Send me one client question. I’ll reply within one working day with an idea for the film.</p><a class="go2" href="/start/">Send your question</a></li>
       <li class="rung"><h3>A 20-second sample</h3><div class="price">Free</div><p>A short scene with your firm’s name on it, from a script you approve. One per firm.</p><a class="go2" href="/free-sample/">Ask for a sample</a></li>
-      <li class="rung main"><h3>One full story</h3><div class="price"><small>from </small>£199</div><ul><li>A film of 30 to 60 seconds</li><li>Script written for you, approved by you</li><li>One round of changes</li><li>Your logo and risk warnings</li></ul><a class="btn" href="/start/">Start with one story</a></li>
+      <li class="rung main"><h3>One full story</h3><p class="later">Price from 1 February 2027: <strong>from £299</strong></p><p class="launch">Launch price until 31 January 2027</p><div class="price"><small>from </small>£199</div><ul><li>A film of 30 to 60 seconds</li><li>Script written for you, approved by you</li><li>One round of changes</li><li>Your logo and risk warnings</li></ul><a class="btn" href="/start/">Start with one story</a></li>
     </ol>
     <p class="series"><strong>Want clients to get to know the characters?</strong> A monthly series gives you a new story every week, planned around your clients’ questions, with cut-downs for LinkedIn, Instagram and email. <a href="/start/?plan=series">Ask for a series quote</a></p>
   </div>
