@@ -173,72 +173,115 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
       <a href="#pricing">Pricing</a>
       <a href="#guides">Guides</a>
     </nav>
-    <a class="btn" href="#contact">Get in touch</a>
+    <a class="btn" href="/start/">Get a free story idea</a>
   </div>
 </header>
 
 <style>
-.hero{padding:clamp(40px,6vw,72px) 0 0;text-align:center}
-.pill{display:inline-block;background:#fff;border-radius:999px;padding:10px 24px;font-size:clamp(17px,2.2vw,23px);font-weight:600;letter-spacing:-.005em;color:var(--coral);margin:0 0 24px;box-shadow:0 10px 26px -18px rgba(15,39,71,.45)}
-.hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.06;max-width:1000px;margin:0 auto 22px}
-.lede{font-size:clamp(17px,1.8vw,19px);color:var(--soft);max-width:680px;margin:0 auto}
-.lede.who{color:var(--ink);font-weight:600;margin-bottom:8px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:30px 0 clamp(36px,5vw,52px)}
-.film{position:relative;margin:0}
-.screen{position:relative;display:block;width:100%;aspect-ratio:2.39/1;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:radial-gradient(120% 100% at 70% 10%,#ffd8b8 0%,#8fb3d9 45%,#1d3557 100%);box-shadow:0 30px 60px -36px rgba(15,39,71,.55);font:inherit;color:#fff}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.screen .sub{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:4px 12px;border-radius:4px;font-size:clamp(13px,1.6vw,17px);white-space:nowrap}
-.screen .go{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(15,39,71,.35)}
-.screen .go::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid var(--coral);border-top:13px solid transparent;border-bottom:13px solid transparent}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.chip{position:absolute;left:clamp(12px,3vw,32px);top:-24px;background:#fff;border-radius:10px;padding:10px 14px;font-size:14px;text-align:left;max-width:380px;box-shadow:0 12px 30px -18px rgba(15,39,71,.5);z-index:1}
-.chip span{background:var(--mark);padding:1px 4px}
-.film figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
-@media(max-width:600px){.chip{position:static;margin:0 auto 12px;max-width:none}.screen .sub{display:none}}
+.hero{padding:clamp(28px,4vw,52px) 0 clamp(56px,7vw,80px)}
+.hero .top{text-align:center;max-width:900px;margin:0 auto clamp(26px,3.5vw,40px)}
+.kin{font-weight:600;color:var(--coral);margin:0 0 14px}
+.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.06;margin:0 0 16px}
+.lede{font-size:clamp(17px,1.8vw,19px);color:var(--soft);max-width:660px;margin:0 auto}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(15,39,71,.5)}
+.picks{border:0;margin:0;padding:clamp(18px,2.4vw,28px)}
+.picks legend{float:left;width:100%;padding:0;margin:0 0 10px;font-weight:600}
+.pick{clear:both;display:block;width:100%;min-height:48px;padding:10px 14px;margin:0 0 6px;border:0;border-radius:10px;background:var(--sky);color:var(--ink);font:500 16px/1.35 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.pick:hover{background:#dfecf7}
+.pick[aria-pressed=true]{background:var(--ink);color:#fff}
+.scene{position:relative;min-height:340px;background:var(--ink);color:#fff}
+.play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.scene .play{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:0}
+.scene .play .t{font-size:clamp(20px,2.3vw,27px);left:24px;right:100px;bottom:22px}
+.scene .play .t small{display:block;font:500 15px/1.4 Inter,system-ui,sans-serif;margin-top:6px}
+.scene .play::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,20,38,.88));pointer-events:none}
+.scene .play .t,.scene .play .p{z-index:1}
+.scene .play .p{width:60px;height:60px;right:22px;bottom:22px}
+.scene .play .p::after{left:24px;top:18px;border-left-width:18px;border-top-width:12px;border-bottom-width:12px}
+.scene .play iframe{z-index:2}
+.unmade{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,52px)}
+.unmade p{margin:0;color:#c9d8e8}
+.unmade .line{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(25px,3.1vw,38px);line-height:1.2;color:#fff;margin:10px 0 18px}
+.scene [hidden]{display:none}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:end}
+.ask label{grid-column:1/-1;font-weight:600}
+.ask input{width:100%;min-height:52px;padding:0 16px;border:2px solid #7f94ad;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.ask .btn{border:0;min-height:52px;font:600 17px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.ask .note{grid-column:1/-1;margin:2px 0 0;font-size:15px;color:var(--soft)}
+.hero .ask{grid-column:1/-1;padding:clamp(18px,2.4vw,28px);border-top:1px solid var(--line)}
+@media(max-width:860px){.stage{grid-template-columns:1fr}.scene{min-height:0;aspect-ratio:1/.84}.scene .play{background:var(--ink)}.scene .play img{height:auto;aspect-ratio:16/9;bottom:auto}.scene .play::after{display:none}.scene .play .t{bottom:16px}.scene .play .p{bottom:18px;width:52px;height:52px}.scene .play .p::after{left:21px;top:16px;border-left-width:15px;border-top-width:10px;border-bottom-width:10px}}
+@media(min-width:561px) and (max-width:860px){.scene{aspect-ratio:1/.7}}
+@media(max-width:560px){.ask{grid-template-columns:1fr}.ask .btn{justify-content:center}.hero .top{text-align:left}}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
-    <p class="pill">Made by an adviser, for advisers</p>
-    <h1>Your clients won’t read the small print. They will watch a story about it.</h1>
-    <p class="lede who">Story videos for UK mortgage brokers and financial advisers.</p>
-    <p class="lede">Short, film-style videos that turn mortgage and financial rules into scenes people remember. Made with AI for UK advisers and brokers. No filming, no studio, and you never have to be on camera.</p>
-    <div class="cta">
-      <a class="btn" href="#examples">See examples</a>
-      <a class="btn alt" href="https://calendar.app.google/gufMX8Xnk1K8ggCB6">Book a 15-minute call</a>
+    <div class="top">
+      <p class="kin">I was an adviser for 6 years. Now I make films for advisers.</p>
+      <h1>Which question do your clients ask again and again?</h1>
+      <p class="lede">I turn it into a short story film they’ll want to watch. Made with AI for UK mortgage brokers and financial advisers. No filming, and you never have to be on camera.</p>
     </div>
-    <figure class="film">
-      <button class="screen" type="button" data-id="WnnAESYe8Xg" aria-label="Play: The secret to moving house when rates are high">
-        <img src="https://i.ytimg.com/vi/WnnAESYe8Xg/maxresdefault.jpg" alt="Still from a film about moving house and keeping your mortgage rate" onerror="this.remove()">
-        <span class="go"></span>
-        <span class="sub">“So I can take my rate with me?”</span>
-      </button>
-      <figcaption>One line of small print, told as a 59-second film. Tap to play.</figcaption>
-    </figure>
+    <div class="stage">
+      <fieldset class="picks">
+        <legend>Pick one and see its story</legend>
+        <button class="pick" type="button" aria-pressed="true" data-film="WnnAESYe8Xg" data-img="porting" data-line="A couple guard their low rate like treasure." data-len="59">Can I take my mortgage rate with me?</button>
+        <button class="pick" type="button" aria-pressed="false" data-film="X0wXETeBHMk" data-img="self-employed" data-line="A plumber can fix anything except the bank’s mind." data-len="44">Can I get a mortgage with one year of accounts?</button>
+        <button class="pick" type="button" aria-pressed="false" data-film="F8akNt1BWAU" data-img="bank-best-deal" data-line="A bank clerk refuses to admit other lenders exist." data-len="48">Is my bank’s best deal good enough?</button>
+        <button class="pick" type="button" aria-pressed="false" data-line="A family sleep through an alarm that gets a little louder each month.">What happens when my fixed rate ends?</button>
+        <button class="pick" type="button" aria-pressed="false" data-line="Three grown-up children find an old form in a kitchen drawer.">What happens to my pension when I die?</button>
+      </fieldset>
+      <div class="scene" id="scene" aria-live="polite">
+        <button class="play" type="button" data-id="WnnAESYe8Xg" aria-label="Play the film: Can I take my mortgage rate with me?">
+          <img src="/img/porting.jpg" alt="">
+          <span class="t"><span class="w">A couple guard their low rate like treasure.</span><small>Play the 59-second film</small></span>
+          <span class="p"></span>
+        </button>
+        <div class="unmade" hidden>
+          <p>The film opens on this</p>
+          <p class="line"></p>
+          <p>What happens next? I haven’t made this one yet. The first could have your firm’s name on it.</p>
+        </div>
+      </div>
+      <form class="ask" action="/start/" method="get">
+        <label for="q1">Or type the one you hear most</label>
+        <input id="q1" name="question" type="text" maxlength="200" autocomplete="off" placeholder="In your client’s own words">
+        <button class="btn" type="submit">Get a free story idea</button>
+        <p class="note">I’ll reply within one working day with an idea for your film. You don’t have to buy anything.</p>
+      </form>
+    </div>
   </div>
 </section>
 
 <style>
-.problem{padding:clamp(64px,8vw,88px) 0 clamp(56px,7vw,72px)}
-.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-radius:18px}
-.panel div{padding:28px 30px}
-.panel div+div{border-left:1px solid var(--line)}
-.panel h3{margin-bottom:6px}
-.panel p{margin:0;color:var(--soft)}
-@media(max-width:820px){.panel{grid-template-columns:1fr}.panel div+div{border-left:0;border-top:1px solid var(--line)}}
+.compare{background:#fff;padding:clamp(60px,8vw,88px) 0}
+.compare h2{max-width:820px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);margin:30px 0 28px;align-items:center}
+.two h3{font:600 16px/1.4 Inter,system-ui,sans-serif;color:var(--soft);letter-spacing:0;margin:0 0 10px}
+.small{font-size:14px;line-height:1.55;color:var(--soft);margin:0}
+.told{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(24px,3.6vw,44px)}
+.told h3{color:#c9d8e8}
+.told p{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(23px,2.7vw,32px);line-height:1.28;margin:0}
+.compare .q{font-size:19px;font-weight:600;margin:0}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
 </style>
-<section class="problem">
+<section class="compare">
   <div class="wrap">
-    <h2>Good advice gets lost in the scroll.</h2>
-    <div class="panel">
-      <div><h3>Charts get skipped. Stories get watched.</h3><p>A bullet-point post about lending criteria is gone in a second. A 45-second scene with a problem and a happy ending holds people to the end.</p></div>
-      <div><h3>You don’t want to film yourself.</h3><p>You don’t have to. Every story uses AI actors and settings, so there’s no camera, crew or studio day.</p></div>
-      <div><h3>It stays clear, fair and not misleading.</h3><p>Scripts are written with financial promotion rules in mind from the first draft, and nothing is made until your firm approves it.</p></div>
+    <h2>Your clients won’t read the small print. They will watch a story about it.</h2>
+    <div class="two">
+      <div>
+        <h3>The rule</h3>
+        <p class="small">Porting allows a borrower to transfer an existing mortgage product to a new property, subject to a new application and the lender’s affordability assessment. Additional borrowing may be offered at a different rate and may incur a fee. An early repayment charge may apply where the full balance is not transferred.</p>
+      </div>
+      <div class="told">
+        <h3>The same idea, from the film</h3>
+        <p>“You’ve already got the treasure. That low interest rate is pure gold. We aren’t leaving it behind.”</p>
+      </div>
     </div>
+    <p class="q">Which one would your client repeat to a friend?</p>
   </div>
 </section>
 
 <style>
-.examples{padding:0 0 clamp(64px,8vw,88px)}
+.examples{padding:clamp(60px,8vw,88px) 0 clamp(64px,8vw,88px)}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,28px);margin-top:30px}
 .vid{margin:0}
 .play{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#2b4d78;color:#fff;font:inherit;text-align:left}
@@ -246,7 +289,6 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .play .t{position:absolute;left:16px;right:64px;bottom:14px;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:19px;line-height:1.18;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .play .p{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff}
 .play .p::after{content:"";position:absolute;left:16px;top:12px;border-left:13px solid var(--coral);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid h3{font-size:20px;line-height:1.2;margin:14px 0 0}
 .vid p{margin:6px 0 0;font-size:15px;color:var(--soft)}
 .credit{margin-top:26px;font-size:15px;color:var(--soft)}
@@ -257,12 +299,12 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 </style>
 <section class="examples" id="examples">
   <div class="wrap">
-    <h2>Stories made for a UK mortgage broker</h2>
-    <p class="muted">Each one takes a rule clients find confusing and turns it into a short scene. Tap a video to play it.</p>
+    <h2>Already made for a UK broker</h2>
+    <p class="muted">Simon Rhodes is a UK mortgage and protection broker. These three films answer questions brokers hear all the time. Tap one to play it.</p>
     <div class="reel" id="reel">
       <figure class="vid">
         <button class="play" type="button" data-id="WnnAESYe8Xg" aria-label="Play: The “secret” to moving house when rates are high">
-          <img src="https://i.ytimg.com/vi/WnnAESYe8Xg/hqdefault.jpg" alt="Still from the film: The “secret” to moving house when rates are high" loading="lazy" onerror="this.remove()">
+          <img src="/img/porting.jpg" alt="Still from the film: The “secret” to moving house when rates are high" loading="lazy" onerror="this.remove()">
           <span class="p"></span>
         </button>
         <h3>The “secret” to moving house when rates are high</h3>
@@ -270,7 +312,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
       </figure>
       <figure class="vid">
         <button class="play" type="button" data-id="X0wXETeBHMk" aria-label="Play: Can I get a self-employed mortgage after just 1 year?">
-          <img src="https://i.ytimg.com/vi/X0wXETeBHMk/hqdefault.jpg" alt="Still from the film: Can I get a self-employed mortgage after just 1 year?" loading="lazy" onerror="this.remove()">
+          <img src="/img/self-employed.jpg" alt="Still from the film: Can I get a self-employed mortgage after just 1 year?" loading="lazy" onerror="this.remove()">
           <span class="p"></span>
         </button>
         <h3>Can I get a self-employed mortgage after just 1 year?</h3>
@@ -278,7 +320,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
       </figure>
       <figure class="vid">
         <button class="play" type="button" data-id="F8akNt1BWAU" aria-label="Play: Why your bank’s “best” remortgage deal isn’t always the best">
-          <img src="https://i.ytimg.com/vi/F8akNt1BWAU/hqdefault.jpg" alt="Still from the film: Why your bank’s “best” remortgage deal isn’t always the best" loading="lazy" onerror="this.remove()">
+          <img src="/img/bank-best-deal.jpg" alt="Still from the film: Why your bank’s “best” remortgage deal isn’t always the best" loading="lazy" onerror="this.remove()">
           <span class="p"></span>
         </button>
         <h3>Why your bank’s “best” remortgage deal isn’t always the best</h3>
@@ -294,69 +336,65 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 </section>
 
 <style>
-.how{background:#fff;padding:clamp(64px,8vw,88px) 0}
-.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
-.steps li{counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sky);color:var(--coral);font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:24px;margin-bottom:14px}
-.steps p{color:var(--soft);margin:0}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
-</style>
-<section class="how" id="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><h3>Pick a topic</h3><p>Tell me the question your clients ask most. Or I’ll suggest a few from what’s changing in the market.</p></li>
-      <li><h3>Approve the script</h3><p>I write a short story script, with your risk warnings built in. You or your compliance team sign it off before anything is made.</p></li>
-      <li><h3>Post your video</h3><p>You get the finished film within days, sized for LinkedIn, your website and client emails.</p></li>
-    </ol>
-  </div>
-</section>
-
-<style>
-.pricing{padding:clamp(64px,8vw,88px) 0}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,24px);margin-top:30px;max-width:940px}
-.plan{background:#fff;border-radius:18px;padding:clamp(24px,3vw,36px)}
-.plan.main{box-shadow:0 0 0 2px var(--coral)}
-.price{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:44px;line-height:1;margin:6px 0 16px}
-.price small{font-family:Inter,sans-serif;font-weight:400;font-size:16px;color:var(--soft)}
-.plan ul{margin:0 0 22px;padding-left:20px}.plan li{margin:4px 0}
-.plan .btn.alt{box-shadow:inset 0 0 0 2px var(--ink)}
-@media(max-width:760px){.plans{grid-template-columns:1fr}}
-</style>
-<section class="pricing" id="pricing">
-  <div class="wrap">
-    <h2>Simple pricing</h2>
-    <p class="muted">No retainers to start. Not sure yet? <a href="/free-sample/">Get a free 20-second sample story</a> for your firm first.</p>
-    <div class="plans">
-      <div class="plan main">
-        <h3>One story</h3>
-        <div class="price"><small>from </small>£199</div>
-        <ul><li>30 to 60 seconds</li><li>Script written for you, approved by you</li><li>One round of changes</li><li>Your logo and risk warnings</li></ul>
-        <a class="btn" href="/start/">Start with one story</a>
-      </div>
-      <div class="plan">
-        <h3>Monthly series</h3>
-        <div class="price">Ask for a quote</div>
-        <ul><li>A new story every week</li><li>Planned around your clients’ questions</li><li>Cut-downs for LinkedIn, Instagram and email</li><li>Same characters, so clients get to know them</li></ul>
-        <a class="btn alt" href="/start/?plan=series">Talk about a series</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.about{background:#fff;padding:clamp(64px,8vw,88px) 0}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about{background:#fff;padding:clamp(60px,8vw,88px) 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
 </style>
 <section class="about" id="about">
   <div class="wrap">
     <h2>I’ve sat on your side of the desk.</h2>
     <div>
-      <p>I’m Kevin Boyd. I spent 6 years as a financial adviser, mainly in mortgages. Now I make AI films. I know what a suitability report is, why every word gets checked, and how hard it is to make a remortgage sound interesting.</p>
-      <p>Before this I was a software developer, so I use the newest AI video tools, and I use them carefully. You get a film that looks like a big brand made it, at a price that makes sense for a small firm.</p>
-      <p>Adviser Stories is part of <a href="https://www.studioboyd.ai/">Studio Boyd AI</a>, based in Brighton. You can also find me on <a href="https://www.linkedin.com/in/kevin-h-boyd/">LinkedIn</a>.</p>
+      <p>I’m Kevin Boyd. I spent 6 years as a financial adviser, mainly in mortgages. I know what a suitability report is, why every word gets checked, and how hard it is to make a remortgage sound interesting.</p>
+      <p><strong>A story film won’t suit every job.</strong> If you want people to know your face, film yourself on your phone. It’s free, and nobody does you better than you. But if you want clients to understand a rule and remember it, that’s what I make.</p>
+      <p>Before advice I was a software developer, so I use the newest AI video tools, and I use them carefully. Adviser Stories is part of <a href="https://www.studioboyd.ai/">Studio Boyd AI</a>, based in Brighton. You can also find me on <a href="https://www.linkedin.com/in/kevin-h-boyd/">LinkedIn</a>.</p>
     </div>
+  </div>
+</section>
+
+<style>
+.how{padding:clamp(60px,8vw,88px) 0}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--coral);font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:24px;margin-bottom:14px}
+.steps p{color:var(--soft);margin:0}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>We make it together</h2>
+    <p class="muted">You know your clients. I know how to tell the story.</p>
+    <ol class="steps">
+      <li><h3>You bring the question</h3><p>Use your client’s own words. If you’re stuck, I’ll suggest a few from what’s changing in the market.</p></li>
+      <li><h3>We shape the script</h3><p>I write the story with your risk warnings built in. You tell me what a real client would say. Nothing is made until you or your compliance team approve it.</p></li>
+      <li><h3>You share the film</h3><p>It’s ready within a few days of your approval, sized for LinkedIn, your website and client emails. The finished files are yours.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.pricing{background:#fff;padding:clamp(60px,8vw,88px) 0}
+.ladder{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:clamp(14px,2vw,22px);align-items:stretch}
+.ladder li.rung{display:flex;flex-direction:column;align-items:flex-start;background:var(--sky);border-radius:18px;padding:clamp(22px,2.6vw,32px)}
+.ladder .rung.main{background:var(--ink);color:#fff}
+.ladder .rung>p{color:var(--soft)}
+.ladder .rung .btn,.ladder .rung .go2{margin-top:auto}
+.go2{font-weight:600;padding:12px 0}
+.price{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:40px;line-height:1;margin:2px 0 14px}
+.price small{font-family:Inter,sans-serif;font-weight:400;font-size:16px}
+.rung ul{margin:0 0 22px;padding-left:20px}.rung ul li{margin:4px 0}
+.series{margin:24px 0 0;max-width:760px}
+@media(max-width:900px){.ladder{grid-template-columns:1fr}}
+</style>
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <h2>See your story before you spend anything</h2>
+    <p class="muted">Start at whichever step suits you. Stop whenever you like.</p>
+    <ol class="ladder">
+      <li class="rung"><h3>A story idea</h3><div class="price">Free</div><p>Send me one client question. I’ll reply within one working day with an idea for the film.</p><a class="go2" href="/start/">Send your question</a></li>
+      <li class="rung"><h3>A 20-second sample</h3><div class="price">Free</div><p>A short scene with your firm’s name on it, from a script you approve. One per firm.</p><a class="go2" href="/free-sample/">Ask for a sample</a></li>
+      <li class="rung main"><h3>One full story</h3><div class="price"><small>from </small>£199</div><ul><li>A film of 30 to 60 seconds</li><li>Script written for you, approved by you</li><li>One round of changes</li><li>Your logo and risk warnings</li></ul><a class="btn" href="/start/">Start with one story</a></li>
+    </ol>
+    <p class="series"><strong>Want clients to get to know the characters?</strong> A monthly series gives you a new story every week, planned around your clients’ questions, with cut-downs for LinkedIn, Instagram and email. <a href="/start/?plan=series">Ask for a series quote</a></p>
   </div>
 </section>
 
@@ -381,7 +419,30 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 </section>
 
 <style>
-.guides{background:#fff;padding:clamp(64px,8vw,88px) 0}
+.contact{background:var(--ink);color:#fff;padding:clamp(60px,8vw,88px) 0}
+.contact h2{max-width:800px}
+.contact .plan{max-width:680px;font-size:19px;color:#dbe6f2;margin-bottom:28px}
+.contact .ask{max-width:760px}
+.contact .ask .note,.contact .or{color:#c9d8e8}
+.contact .or{margin:26px 0 0}.contact .or a{color:#fff}
+.contact :focus-visible{outline-color:#fff}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 id="closing">When a client next asks you that question, send them the film.</h2>
+    <p class="plan">Let’s make it now, so it’s ready when they ask. Tell me the question and I’ll send you a story idea, free.</p>
+    <form class="ask" action="/start/" method="get">
+      <label for="q2">The question you hear most</label>
+      <input id="q2" name="question" type="text" maxlength="200" autocomplete="off" placeholder="In your client’s own words">
+      <button class="btn" type="submit">Get a free story idea</button>
+      <p class="note">I’ll reply within one working day.</p>
+    </form>
+    <p class="or">Rather talk? <a href="https://calendar.app.google/gufMX8Xnk1K8ggCB6">Book a 15-minute call</a> or email <a href="mailto:kevin@adviserstories.co.uk?subject=Adviser%20Stories%20enquiry">kevin@adviserstories.co.uk</a>.</p>
+  </div>
+</section>
+
+<style>
+.guides{padding:clamp(64px,8vw,88px) 0}
 .guides ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,64px)}
 .guides li{border-top:1px solid var(--line)}
 .guides a{display:block;padding:20px 0;text-decoration:none;color:var(--ink)}
@@ -405,27 +466,6 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 </section>
 
 <style>
-.contact{background:#fff;padding:clamp(56px,7vw,72px) 0}
-.contact .wrap{display:flex;align-items:center;gap:clamp(24px,4vw,48px);flex-wrap:wrap}
-.contact .txt{flex:1 1 420px}
-.contact .txt p{margin:0}
-.contact .act{flex:0 1 auto}
-.contact .act p{margin:10px 0 0;font-size:15px;color:var(--soft)}
-</style>
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="txt">
-      <h2>Let’s make your first story.</h2>
-      <p class="muted">Tell me your firm’s name and the question clients ask you most. I’ll reply within one working day with a story idea, free.</p>
-    </div>
-    <div class="act">
-      <a class="btn" href="mailto:kevin@adviserstories.co.uk?subject=Adviser%20Stories%20enquiry">Email kevin@adviserstories.co.uk</a>
-      <p>Or message me on <a href="https://www.linkedin.com/in/kevin-h-boyd/">LinkedIn</a>.</p>
-    </div>
-  </div>
-</section>
-
-<style>
 footer{padding:28px 0 36px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px}
 </style>
@@ -439,8 +479,29 @@ footer p{margin:0 0 6px}
 
 <script>
 {
+  const scene = document.getElementById('scene');
+  const made = scene.querySelector('.play'), unmade = scene.querySelector('.unmade');
+  const blank = made.innerHTML;
+  const inputs = [document.getElementById('q1'), document.getElementById('q2')];
+  document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pick').forEach(o => o.setAttribute('aria-pressed', o === b));
+    const d = b.dataset, q = b.textContent;
+    made.hidden = !d.film; unmade.hidden = !!d.film;
+    made.innerHTML = blank;
+    if (d.film) {
+      made.dataset.id = d.film;
+      made.setAttribute('aria-label', `Play the film: ${q}`);
+      made.querySelector('img').src = `/img/${d.img}.jpg`;
+      made.querySelector('.w').textContent = d.line;
+      made.querySelector('small').textContent = `Play the ${d.len}-second film`;
+    } else unmade.querySelector('.line').textContent = d.line;
+    inputs.forEach(i => { i.value = q; });
+  }));
+  // Keep both question boxes in step, so the visitor's own question is waiting at the end.
+  inputs.forEach((i, n) => i.addEventListener('input', () => { inputs[1 - n].value = i.value; }));
+
   document.addEventListener('click', e => {
-    const b = e.target.closest('.play, .screen');
+    const b = e.target.closest('.play');
     if (!b || b.querySelector('iframe')) return;
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
