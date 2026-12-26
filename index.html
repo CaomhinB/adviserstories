@@ -382,13 +382,25 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .price{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:40px;line-height:1;margin:2px 0 14px}
 .price small{font-family:Inter,sans-serif;font-weight:400;font-size:16px}
 .rung ul{margin:0 0 22px;padding-left:20px}.rung ul li{margin:4px 0}
+.versus{margin:28px 0 0;padding:0 0 4px;max-width:860px}
+.versus .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:end;margin:0 0 18px}
+.versus .n{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(24px,3.4vw,38px);line-height:1;white-space:nowrap}
+.versus .bar{grid-column:1/-1;height:14px;border-radius:7px;background:#b9cbe0}
+.versus .ours .bar{width:13.3%;background:var(--coral)}.versus .ours .n{color:var(--coral)}
+.versus figcaption{font-size:15px;color:var(--soft)}
+@media(max-width:480px){.versus .row{grid-template-columns:1fr}}
 .series{margin:24px 0 0;max-width:760px}
 @media(max-width:900px){.ladder{grid-template-columns:1fr}}
 </style>
 <section class="pricing" id="pricing">
   <div class="wrap">
     <h2>See your story before you spend anything</h2>
-    <p class="muted">Start at whichever step suits you. Stop whenever you like.</p>
+    <figure class="versus">
+      <div class="row"><span>A 15 to 60 second clip, filmed by a UK video company</span><span class="n">£500 to £1,500</span><span class="bar"></span></div>
+      <div class="row ours"><span>A 30 to 60 second Adviser Stories film</span><span class="n">from £199</span><span class="bar"></span></div>
+      <figcaption>Typical UK prices outside London, before VAT, from <a href="https://whito.co.uk/research/uk-video-marketing-costs/">Whito’s 2026 cost research</a>. A filmed clip gives you real people and places. <a href="/guides/mortgage-broker-video-cost/">Compare all your options</a>.</figcaption>
+    </figure>
+    <p class="muted" style="margin-top:30px">Start at whichever step suits you. Stop whenever you like.</p>
     <ol class="ladder">
       <li class="rung"><h3>A story idea</h3><div class="price">Free</div><p>Send me one client question. I’ll reply within one working day with an idea for the film.</p><a class="go2" href="/start/">Send your question</a></li>
       <li class="rung"><h3>A 20-second sample</h3><div class="price">Free</div><p>A short scene with your firm’s name on it, from a script you approve. One per firm.</p><a class="go2" href="/free-sample/">Ask for a sample</a></li>
