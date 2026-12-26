@@ -181,7 +181,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 <style>
 .hero{padding:clamp(28px,4vw,52px) 0 clamp(56px,7vw,80px)}
 .hero .top{text-align:center;max-width:900px;margin:0 auto clamp(26px,3.5vw,40px)}
-.kin{font-weight:600;color:var(--coral);margin:0 0 14px}
+.kin{display:inline-block;background:var(--mark);color:var(--ink);font-weight:600;font-size:clamp(18px,2vw,23px);line-height:1.35;border-radius:12px;padding:12px 24px;margin:0 0 24px}
 .hero h1{font-size:clamp(35px,5vw,58px);line-height:1.06;margin:0 0 16px}
 .lede{font-size:clamp(17px,1.8vw,19px);color:var(--soft);max-width:660px;margin:0 auto}
 .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(15,39,71,.5)}
@@ -354,10 +354,11 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 
 <style>
 .how{padding:clamp(60px,8vw,88px) 0}
-.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);counter-reset:s}
-.steps li{counter-increment:s}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);counter-reset:s}
+.steps li{counter-increment:s;border-radius:18px;padding:clamp(24px,2.8vw,34px)}
+.steps li:nth-child(1){background:var(--mark)}.steps li:nth-child(2){background:var(--coral);color:#fff}.steps li:nth-child(3){background:var(--ink);color:#fff}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--coral);font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:24px;margin-bottom:14px}
-.steps p{color:var(--soft);margin:0}
+.steps p{margin:0}
 @media(max-width:800px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="how" id="how">
@@ -388,6 +389,8 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .versus .n{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(24px,3.4vw,38px);line-height:1;white-space:nowrap}
 .versus .bar{grid-column:1/-1;height:14px;border-radius:7px;background:#b9cbe0}
 .versus .ours .bar{width:13.3%;background:var(--coral)}.versus .ours .n{color:var(--coral)}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.brand .logo{width:40px;height:37px;flex:none}.brand .name{font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.01em}.brand .name b{color:var(--coral)}.brand .len{margin-left:6px}
+@media(max-width:480px){.brand .len{flex-basis:100%;margin:0}}
 .versus figcaption{font-size:15px;color:var(--soft)}
 @media(max-width:480px){.versus .row{grid-template-columns:1fr}}
 .ladder .rung .later{color:#dbe6f2;margin:0 0 10px}.later strong{color:#fff;white-space:nowrap}
@@ -400,7 +403,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
     <h2>See your story before you spend anything</h2>
     <figure class="versus">
       <div class="row"><span>A 15 to 60 second clip, filmed by a UK video company</span><span class="n">£500 to £1,500</span><span class="bar"></span></div>
-      <div class="row ours"><span>A 30 to 60 second Adviser Stories film</span><span class="n">from £199</span><span class="bar"></span></div>
+      <div class="row ours"><span class="brand"><svg class="logo" viewBox="0 0 48 44" fill="none" aria-hidden="true"><path d="M12 3H36A9 9 0 0 1 45 12V23A9 9 0 0 1 36 32H19L9 40V31.6A9 9 0 0 1 3 23V12A9 9 0 0 1 12 3Z" stroke="#0F2747" stroke-width="4" stroke-linejoin="round" fill="#fff"/><path d="M20 10.5L31.5 17.5L20 24.5Z" fill="#C2410C" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/></svg><span class="name">Adviser <b>Stories</b></span><span class="len">A 30 to 60 second film</span></span><span class="n">from £199</span><span class="bar"></span></div>
       <figcaption>Typical UK prices outside London, before VAT, from <a href="https://whito.co.uk/research/uk-video-marketing-costs/">Whito’s 2026 cost research</a>. A filmed clip gives you real people and places. <a href="/guides/mortgage-broker-video-cost/">Compare all your options</a>.</figcaption>
     </figure>
     <p class="muted" style="margin-top:30px">Start at whichever step suits you. Stop whenever you like.</p>
